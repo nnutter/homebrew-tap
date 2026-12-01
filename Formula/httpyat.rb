@@ -4,22 +4,6 @@ class Httpyat < Formula
   url "https://github.com/nnutter/httpYat/archive/refs/tags/v0.2.1.tar.gz"
   sha256 "183010aca838e518bdda01674eb18d265cc6b510d9796d7c7ad1d86f619033ac"
   license "MIT"
-  head "https://github.com/nnutter/httpyat.git", branch: "master"
 
-  depends_on "go" => :build
-
-  def install
-    ldflags = %W[-X main.version=#{version}]
-    system "go", "build", *std_go_args(ldflags:, output: bin/"httpyat"), "./cmd/httpyat"
-    generate_completions_from_executable(bin/"httpyat", shell_parameter_format: :cobra)
-  end
-
-  test do
-    assert_match version.to_s, shell_output("#{bin}/httpyat --version")
-
-    assert_match "#compdef httpyat", (zsh_completion/"_httpyat").read
-    assert_match "bash completion V2 for httpyat", (bash_completion/"httpyat").read
-    assert_match "fish completion for httpyat", (fish_completion/"httpyat.fish").read
-    assert_match "powershell completion for httpyat", (pwsh_completion/"_httpyat.ps1").read
-  end
+  disable! date: "2026-12-01", because: "should be managed with mise (https://mise.jdx.dev)"
 end

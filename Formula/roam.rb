@@ -3,15 +3,7 @@ class Roam < Formula
   homepage "https://github.com/nnutter/roam"
   license "MIT"
 
-  livecheck do
-    url :homepage
-    strategy :github_latest
-  end
-
-  head do
-    url "https://github.com/nnutter/roam.git", branch: "master"
-    depends_on "go" => :build
-  end
+  disable! date: "2026-12-01", because: "should be managed with mise (https://mise.jdx.dev)"
 
   on_macos do
     on_arm do
@@ -35,24 +27,5 @@ class Roam < Formula
       url "https://github.com/nnutter/roam/releases/download/v2.1.10/roam_v2.1.10_linux_amd64.tar.gz"
       sha256 "9feff4e61530f3940888b116b160de4fe27e9599414c9b7b0fd507c3b32323e8"
     end
-  end
-
-  def install
-    if build.head?
-      ldflags = %W[-X main.version=#{version}]
-      system "go", "build", *std_go_args(ldflags:)
-    else
-      # The release archive names the binary after the archive itself.
-      bin.install Dir["*"].first => "roam"
-    end
-
-    generate_completions_from_executable(bin/"roam", shell_parameter_format: :cobra, shells: [:bash, :zsh])
-  end
-
-  test do
-    assert_match version.to_s, shell_output("#{bin}/roam --version")
-    assert_match "#compdef roam", (zsh_completion/"_roam").read
-    assert_match "_git", (zsh_completion/"_roam").read
-    assert_match "complete -F _git roam", (bash_completion/"roam").read
   end
 end

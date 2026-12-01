@@ -55,7 +55,7 @@ jobs:
           formulae=()
           while IFS= read -r file; do
             formulae+=("nnutter/tap/$(basename "${file%.rb}")")
-          done < <(git -C "$tap" diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- Formula/ ':(exclude)Formula/umpire.rb')
+          done < <(git -C "$tap" diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- Formula/)
 
           casks=()
           while IFS= read -r file; do
@@ -70,17 +70,24 @@ jobs:
           if ((${#formulae[@]} > 0)); then
             placeholder='0000000000000000000000000000000000000000000000000000000000000000'
             testable=()
-            skipped=()
+            skipped_placeholder=()
+            skipped_disabled=()
             for formula in "${formulae[@]}"; do
-              if grep -q "sha256 \"${placeholder}\"" "${tap}/Formula/${formula##*/}.rb"; then
-                skipped+=("$formula")
+              formula_file="${tap}/Formula/${formula##*/}.rb"
+              if grep -q "sha256 \"${placeholder}\"" "$formula_file"; then
+                skipped_placeholder+=("$formula")
+              elif grep -qE '^[[:space:]]*disable!' "$formula_file"; then
+                skipped_disabled+=("$formula")
               else
                 testable+=("$formula")
               fi
             done
 
-            if ((${#skipped[@]} > 0)); then
-              echo "Skipping placeholder formulae: ${skipped[*]}"
+            if ((${#skipped_placeholder[@]} > 0)); then
+              echo "Skipping placeholder formulae: ${skipped_placeholder[*]}"
+            fi
+            if ((${#skipped_disabled[@]} > 0)); then
+              echo "Skipping disabled formulae: ${skipped_disabled[*]}"
             fi
 
             if ((${#testable[@]} == 0)); then

@@ -3,15 +3,7 @@ class Constable < Formula
   homepage "https://github.com/nnutter/constable"
   license "MIT"
 
-  livecheck do
-    url :homepage
-    strategy :github_latest
-  end
-
-  head do
-    url "https://github.com/nnutter/constable.git", branch: "master"
-    depends_on "go" => :build
-  end
+  disable! date: "2026-12-01", because: "should be managed with mise (https://mise.jdx.dev)"
 
   on_macos do
     on_arm do
@@ -35,19 +27,5 @@ class Constable < Formula
       url "https://github.com/nnutter/constable/releases/download/v0.10.3/constable_v0.10.3_linux_amd64.tar.gz"
       sha256 "4ce6020a0432d8c7052d2b710f06ab852d56ec0ff67dfd46a8de2d50370f10eb"
     end
-  end
-
-  def install
-    if build.head?
-      ldflags = %W[-X main.version=#{version}]
-      system "go", "build", *std_go_args(ldflags:, output: bin/"constable"), "./cmd/constable"
-    else
-      # The release archive names the binary after the archive itself.
-      bin.install Dir["*"].first => "constable"
-    end
-  end
-
-  test do
-    assert_match "constable", shell_output("#{bin}/constable -V")
   end
 end

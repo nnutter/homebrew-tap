@@ -4,37 +4,6 @@ class Tom < Formula
   url "https://github.com/nnutter/tom/archive/refs/tags/v0.1.3.tar.gz"
   sha256 "ad7c9e3e774ac91720b6c40575ffe5aeb36a0ad3015a945bf4c2f5fed7ac3d0a"
   license "MIT"
-  head "https://github.com/nnutter/tom.git", branch: "master"
 
-  livecheck do
-    url :homepage
-    strategy :github_latest
-  end
-
-  depends_on "go" => :build
-
-  def install
-    ldflags = %W[-X main.version=#{version}]
-    system "go", "build", *std_go_args(ldflags:, output: bin/"tom")
-    generate_completions_from_executable(bin/"tom", shell_parameter_format: :cobra)
-  end
-
-  test do
-    assert_match version.to_s, shell_output("#{bin}/tom --version")
-    assert_match "tomography", shell_output("#{bin}/tom --help")
-
-    (testpath/"main.go").write <<~EOS
-      package main
-
-      // Hello says hi.
-      func Hello() {}
-
-      func main() { Hello() }
-    EOS
-    assert_match "package main", shell_output("#{bin}/tom --depth 0 #{testpath}")
-    assert_match "#compdef tom", (zsh_completion/"_tom").read
-    assert_match "bash completion V2 for tom", (bash_completion/"tom").read
-    assert_match "fish completion for tom", (fish_completion/"tom.fish").read
-    assert_match "powershell completion for tom", (pwsh_completion/"_tom.ps1").read
-  end
+  disable! date: "2026-12-01", because: "should be managed with mise (https://mise.jdx.dev)"
 end

@@ -5,5 +5,5 @@ class Umpire < Formula
   sha256 "9bd3f1ce97a02ad2d4d821ec9fd13e9b444a662ec6dfc310a484b41ebcfb73c6"
   license "MIT"
 
-  disable! date: "2026-10-14", because: "has been renamed to git-review", replacement_formula: "git-review"
+  disable! date: "2026-12-01", because: "has been retired"
 end
