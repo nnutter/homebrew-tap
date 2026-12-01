@@ -5,5 +5,5 @@ class GitWt < Formula
   sha256 "edad5df7c5a53cbf21e3eb9dcba22cec982367dfd44cc40ffae1003e50bfa1fc"
   license "MIT"
 
-  disable! date: "2026-08-25", because: "has been renamed to timber", replacement_formula: "timber"
+  disable! date: "2026-12-01", because: "has been retired"
 end
