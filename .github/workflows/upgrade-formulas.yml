@@ -57,6 +57,9 @@ jobs:
           updated=()
 
           for formula_path in Formula/*.rb; do
+            if grep -qE '^[[:space:]]*disable!' "$formula_path"; then
+              continue
+            fi
             formula_name="$(basename "${formula_path%.rb}")"
             current_url=""
             current_tag=""
