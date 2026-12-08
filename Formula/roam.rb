@@ -7,25 +7,25 @@ class Roam < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/nnutter/roam/releases/download/v2.1.11/roam_v2.1.11_darwin_arm64.tar.gz"
-      sha256 "c6b42a40529c8082c300df7f910c2c5e7a833a3a6e5710fda98d1575e29a03e3"
+      url "https://github.com/nnutter/roam/releases/download/v2.2.0/roam_v2.2.0_darwin_arm64.tar.gz"
+      sha256 "01e11105848bf0fc9eef75300ce1af896077f6be8b5e05a013cc72b622cd228b"
     end
 
     on_intel do
-      url "https://github.com/nnutter/roam/releases/download/v2.1.11/roam_v2.1.11_darwin_amd64.tar.gz"
-      sha256 "476a597940c0057c1204470b602a6355a8bba7ebec17c4e9fac5584a1db3dc7a"
+      url "https://github.com/nnutter/roam/releases/download/v2.2.0/roam_v2.2.0_darwin_amd64.tar.gz"
+      sha256 "a1a46238e52641cd96ec2f94c489528168615913b10fb0c9fa516856116ac645"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nnutter/roam/releases/download/v2.1.11/roam_v2.1.11_linux_arm64.tar.gz"
-      sha256 "808e9c70c947a90ef75e4e7f8cac780a51676d951be14eaf9358f32b3223b34f"
+      url "https://github.com/nnutter/roam/releases/download/v2.2.0/roam_v2.2.0_linux_arm64.tar.gz"
+      sha256 "5ee349633c4956a0b6c72e8f2cb9123e5d9b2ee7afca362807b11938c2d9d8d9"
     end
 
     on_intel do
-      url "https://github.com/nnutter/roam/releases/download/v2.1.11/roam_v2.1.11_linux_amd64.tar.gz"
-      sha256 "0bc8ceec54aeb3de2e55d53bd6775a1741d526049de8528fcd8be50b6818726b"
+      url "https://github.com/nnutter/roam/releases/download/v2.2.0/roam_v2.2.0_linux_amd64.tar.gz"
+      sha256 "cd664c0e95cba582a19cae281289af7ed792458f547d5a4d40716158722a8bc9"
     end
   end
 end
