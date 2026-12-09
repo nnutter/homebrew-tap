@@ -1,8 +1,8 @@
 class Httpyat < Formula
   desc "A httpYac TUI"
   homepage "https://github.com/nnutter/httpyat"
-  url "https://github.com/nnutter/httpYat/archive/refs/tags/v0.2.3.tar.gz"
-  sha256 "1b5672494545751371be112742904698f73c075ce8191fdd8f3cf8acc46f9772"
+  url "https://github.com/nnutter/httpYat/archive/refs/tags/v0.2.4.tar.gz"
+  sha256 "3b87853eaf7319911f618810304252d49b59301d7f59f440d4f057a76345009e"
   license "MIT"
 
   disable! date: "2026-12-01", because: "should be managed with mise (https://mise.jdx.dev)"
