@@ -7,25 +7,25 @@ class Timber < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/nnutter/timber/releases/download/v0.35.0/timber_v0.35.0_darwin_arm64.tar.gz"
-      sha256 "8363051fbd882093399e1bc036cddb3fbbfa1b72d2f3ded2e3832d33ae4e7eb3"
+      url "https://github.com/nnutter/timber/releases/download/v0.35.1/timber_v0.35.1_darwin_arm64.tar.gz"
+      sha256 "23fcb973f0af842198df5bed25c6f7a2a656922b532ba06645694d475997a41a"
     end
 
     on_intel do
-      url "https://github.com/nnutter/timber/releases/download/v0.35.0/timber_v0.35.0_darwin_amd64.tar.gz"
-      sha256 "c3f7daeb3aee4069b8d131b5102fce1d5b71ab07e10a5d173427ea30fbbf2680"
+      url "https://github.com/nnutter/timber/releases/download/v0.35.1/timber_v0.35.1_darwin_amd64.tar.gz"
+      sha256 "58e06ff0c2cebb0a59d378d9201dad0f815e6ff44c5a3db44a6418a5f69cba3e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nnutter/timber/releases/download/v0.35.0/timber_v0.35.0_linux_arm64.tar.gz"
-      sha256 "9ced26153be90bb379e4c0a60b3ed9c9a7347969bd211dc171bd5f7cd4a06f71"
+      url "https://github.com/nnutter/timber/releases/download/v0.35.1/timber_v0.35.1_linux_arm64.tar.gz"
+      sha256 "7ea925ba612bff8fbdbb976a155ea05bb111685d629dcfc098d6c829a29814da"
     end
 
     on_intel do
-      url "https://github.com/nnutter/timber/releases/download/v0.35.0/timber_v0.35.0_linux_amd64.tar.gz"
-      sha256 "34f22ba34896088f987deb38efa1da54fd1ec7f380e703c929436408581208f5"
+      url "https://github.com/nnutter/timber/releases/download/v0.35.1/timber_v0.35.1_linux_amd64.tar.gz"
+      sha256 "b3cb08bd3e825e03164784dd3bd82d66e23c4b3349e58aefd0b17c4d1fb47619"
     end
   end
 end
