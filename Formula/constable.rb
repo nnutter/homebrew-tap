@@ -7,25 +7,25 @@ class Constable < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/nnutter/constable/releases/download/v0.11.1/constable_v0.11.1_darwin_arm64.tar.gz"
-      sha256 "a7afd49a5c250629904d5f1f403327da61caa27e9159451c8e6277ab0a483bdb"
+      url "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_darwin_arm64.tar.gz"
+      sha256 "7d70447024d64340617ca7ea0ff739b677f05b876f401dfb884984a5dbdcf876"
     end
 
     on_intel do
-      url "https://github.com/nnutter/constable/releases/download/v0.11.1/constable_v0.11.1_darwin_amd64.tar.gz"
-      sha256 "014eee1cb324beb6cc31c64acf35f959797f4d341d99df4fb7686bc3646c9dd1"
+      url "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_darwin_amd64.tar.gz"
+      sha256 "0dd5b3eb88717cb6ef07d3a394c0baef1a32caa54faf0502a05f6713b2f8f2fe"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/nnutter/constable/releases/download/v0.11.1/constable_v0.11.1_linux_arm64.tar.gz"
-      sha256 "9b6d3d4f5515b30fb9f4e5559c7542b0d63e0ac25e0ec34149133391ab2aca74"
+      url "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_linux_arm64.tar.gz"
+      sha256 "0c639306c4eac46197681e095497182887b30ce3e3f2f2f8107701ef1b4a7f08"
     end
 
     on_intel do
-      url "https://github.com/nnutter/constable/releases/download/v0.11.1/constable_v0.11.1_linux_amd64.tar.gz"
-      sha256 "6c09008b9d0bfed5bef388af8bc4ca899938f9fd4a388884b9bc867b35d988a0"
+      url "https://github.com/nnutter/constable/releases/download/v0.12.0/constable_v0.12.0_linux_amd64.tar.gz"
+      sha256 "88102a0416208e9307d914a8dbbd9ecdba28ff21d5326b4696f7743c18f7a8c4"
     end
   end
 end
